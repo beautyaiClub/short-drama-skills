@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 在「本仓库」与「~/.codex/skills 安装副本」之间对齐两个 skill。
+# 在「本仓库」与「~/.codex/skills 安装副本」之间对齐收录的 skill。
 # 用法：
 #   ./sync.sh            仓库 → 安装目录（装最新版）
 #   ./sync.sh --check    只比对差异，不动文件
@@ -8,7 +8,16 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 DEST="${CODEX_SKILLS_DIR:-$HOME/.codex/skills}"
-SKILLS=(short-drama short-drama-develop short-drama-script short-drama-script-audit short-drama-review)
+SKILLS=()
+for skill_file in "$ROOT"/*/SKILL.md; do
+  [ -f "$skill_file" ] || continue
+  skill_dir="${skill_file%/SKILL.md}"
+  SKILLS+=("${skill_dir##*/}")
+done
+if [ "${#SKILLS[@]}" -eq 0 ]; then
+  echo "仓库里没有可同步的 skill" >&2
+  exit 1
+fi
 MODE="${1:-push}"
 
 for s in "${SKILLS[@]}"; do

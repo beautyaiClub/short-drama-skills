@@ -1,5 +1,17 @@
 # short-drama-skills
 
+## 艾玛短剧第三方技能
+
+另收录 [adoria111/emma-screenwriting-skills](https://github.com/adoria111/emma-screenwriting-skills)
+公开版的统一入口与 26 个专业模块，共 27 个技能目录，按上游 MIT 许可分发。
+这些是独立于下面五个自有技能的第三方方法，未改写其技能正文及资源。
+每个第三方技能目录附 `LICENSE`；来源与快照校验信息见
+[third-party/emma-screenwriting-skills](third-party/emma-screenwriting-skills/README.md)。
+
+安装运行 `./sync.sh`，核对运行 `./sync.sh --check`；脚本自动发现仓库根目录内含
+`SKILL.md` 的技能目录，不会将其他未收录的本机技能加入同步范围。
+安装后下一轮可说“艾玛短剧，帮我……”；只用故事改编可点名 `em-adaptation`。
+
 五个 Codex skill，构成短剧从「立项 → 开发 → 写 → 审 → 交」的标准闭环：
 
 | skill | 职责 | 什么时候用 | 入口 |
