@@ -8,10 +8,29 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 DEST="${CODEX_SKILLS_DIR:-$HOME/.codex/skills}"
+DISABLED_SKILLS=()
+if [ -f "$ROOT/.disabled-skills" ]; then
+  while IFS= read -r skill_name || [ -n "$skill_name" ]; do
+    case "$skill_name" in
+      ''|\#*) continue ;;
+    esac
+    DISABLED_SKILLS+=("$skill_name")
+  done < "$ROOT/.disabled-skills"
+fi
+is_disabled() {
+  local candidate="$1" disabled
+  for disabled in "${DISABLED_SKILLS[@]}"; do
+    [ "$candidate" != "$disabled" ] || return 0
+  done
+  return 1
+}
 SKILLS=()
 for skill_file in "$ROOT"/*/SKILL.md; do
   [ -f "$skill_file" ] || continue
   skill_dir="${skill_file%/SKILL.md}"
+  if is_disabled "${skill_dir##*/}"; then
+    continue
+  fi
   SKILLS+=("${skill_dir##*/}")
 done
 if [ "${#SKILLS[@]}" -eq 0 ]; then

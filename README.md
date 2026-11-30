@@ -1,5 +1,14 @@
 # short-drama-skills
 
+## 本机卸载状态
+
+2026-11-30 已按要求卸载 `short-drama*` 系列。
+仓库中的历史源码仍保留，`.disabled-skills` 列明已卸载的 13 个技能名称；
+`./sync.sh` 和 `./sync.sh --pull` 均跳过这些名称，避免重新安装或重新导入。
+艾玛短剧、`novel-*` 及其他系列不受此卸载影响。
+安装副本的完整备份保存在本机 `Documents/skill-backups/`，不纳入此仓库。
+如需恢复某技能，先明确恢复范围，再从 `.disabled-skills` 移除相应名称并运行同步。
+
 ## 艾玛短剧第三方技能
 
 另收录 [adoria111/emma-screenwriting-skills](https://github.com/adoria111/emma-screenwriting-skills)
